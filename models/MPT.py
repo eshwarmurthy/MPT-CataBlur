@@ -134,7 +134,7 @@ class FPDownSamp(nn.Module):
 
 
 class Attention(nn.Module):
-    def __init__(self, dim, num_heads, bias, downpool, input_res, shift, config=None, window_size=8):
+    def __init__(self, dim, num_heads, bias, downpool, input_res, shift, config=None, window_size=2):
         super(Attention, self).__init__()
         self.config = config
         self.num_heads = num_heads

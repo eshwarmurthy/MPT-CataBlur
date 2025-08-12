@@ -25,8 +25,8 @@ model_names = sorted(name for name in models.__dict__
 
 parser = argparse.ArgumentParser(description='PyTorch Deblur inference on a folder of images',
                                  formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-parser.add_argument('--data', metavar='DIR', help='path to images folder')
-parser.add_argument('--pretrained', metavar='PTH', help='path to pre-trained model')
+parser.add_argument('--data', metavar='DIR', help='path to images folder',default="/imgarc/nila/data/Super_Res/all_data/random_test_data/full_fov_test_data")
+parser.add_argument('--pretrained', metavar='PTH', help='path to pre-trained model',default="/home/as76usr/sigtuple/Eshwar/MPT-CataBlur/Weights/3dhistech.pytorch")
 parser.add_argument('--output', metavar='DIR', default=None,
                     help='path to output folder. If not set, will be created in data folder')
 parser.add_argument("--img-exts", default=['png', 'jpg', 'bmp', 'tiff'], nargs='*', type=str, help="images extensions to glob")
@@ -111,7 +111,7 @@ def main():
     try:
         model.load_state_dict(network_data)
     except:
-        f = lambda x: x.split('module.Network.', 1)[-1] if x.startswith('module.Network.') else x
+        f = lambda x: x.split('Network.', 1)[-1] if x.startswith('Network.') else x
         network_data = {f(key): value for key, value in network_data.items()}
         model.load_state_dict(network_data)
 

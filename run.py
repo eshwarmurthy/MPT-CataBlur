@@ -238,8 +238,8 @@ if __name__ == '__main__':
     mode = None
     resume = None  # 'resume epoch'
     #################
-    height = 256
-    width = 256
+    height = 160
+    width = 160
 
     import importlib
     import argparse

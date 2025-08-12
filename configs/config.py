@@ -38,7 +38,7 @@ def get_config(project = '', mode = '', config_ = '', data=''):
     config.in_bit = 8
     config.norm_val = (2**config.in_bit - 1)
 
-    config.batch_size = 16
+    config.batch_size = 4
     if config.dist:
         config.batch_size = int(config.batch_size / 2)  # if use 2 GPUs
     config.batch_size_test = 1
@@ -154,7 +154,7 @@ def get_config(project = '', mode = '', config_ = '', data=''):
         config.T_max = config.total_itr
     elif config.data == '3dhistech':
         config.inch = 3
-        config.data_offset = '../Datasets'
+        config.data_offset = '/imgarc/nila/data/Deblur_Defocus/'
         config.c_path = os.path.join(config.data_offset, '3DHistech/train')
         config.input_path = 'blur'
         config.gt_path = 'GT'
@@ -162,10 +162,10 @@ def get_config(project = '', mode = '', config_ = '', data=''):
         config.VAL.c_path = os.path.join(config.data_offset, '3DHistech/val')
         config.VAL.input_path = config.input_path
         config.VAL.gt_path = config.gt_path
-        config.height = 128
-        config.width = 128
-        config.val_height = 256  # 256
-        config.val_width = 256  # 256
+        config.height = 160
+        config.width = 160
+        config.val_height = 160  # 256
+        config.val_width = 160  # 256
         config.total_itr = 250000
         config.T_max = config.total_itr
     elif config.data == 'BBBC':
@@ -234,7 +234,7 @@ def get_config(project = '', mode = '', config_ = '', data=''):
 
     # log dirs
     config.LOG_DIR = edict()
-    log_offset = './logs'
+    log_offset = '/imgarc/nila/data/Deblur_Defocus/Cata_blur_out/logs'
     log_offset = os.path.join(log_offset, config.project)
     log_offset = os.path.join(log_offset, '{}'.format(config.mode))
     config.LOG_DIR.offset = log_offset

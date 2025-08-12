@@ -33,6 +33,7 @@ from models import create_network
 from models import loss
 from .metrics import cal_metrics
 import pyiqa
+from lpips import LPIPS
 
 
 class Model(baseModel):
@@ -62,12 +63,12 @@ class Model(baseModel):
                 if config.dist:
                     ## download pretrined checkpoint from 0th process
                     if self.rank <= 0:
-                        self.LPIPS = pyiqa.archs.lpips_arch.LPIPS(net='alex').to(torch.device('cuda'))
+                        self.LPIPS = LPIPS(net='alex').to(torch.device('cuda'))
                     dist.barrier()
                     if self.rank > 0:
-                        self.LPIPS = pyiqa.archs.lpips_arch.LPIPS(net='alex').to(torch.device('cuda'))
+                        self.LPIPS = LPIPS(net='alex').to(torch.device('cuda'))
                 else:
-                    self.LPIPS = pyiqa.archs.lpips_arch.LPIPS(net='alex').to(torch.device('cuda'))
+                    self.LPIPS = LPIPS(net='alex').to(torch.device('cuda'))
             else:
                 self.LPIPS = pyiqa.archs.lpips_arch.LPIPS(net='alex').to(torch.device('cuda'))
 
@@ -103,13 +104,13 @@ class Model(baseModel):
 
             if self.rank <= 0:
                 print(toGreen('Computing model complexity...'))
-                print(toRed('\t{:<30}  {:<8} B'.format('Computational complexity (Macs): ', Macs / 1000 ** 3 )))
-                print(toRed('\t{:<30}  {:<8} M'.format('Number of parameters: ',params / 1000 ** 2, '\n')))
-                if self.is_train:
-                    with open(config.LOG_DIR.offset + '/cost.txt', 'w') as f:
-                        f.write('{:<30}  {:<8} B\n'.format('Computational complexity (Macs): ', Macs / 1000 ** 3 ))
-                        f.write('{:<30}  {:<8} M'.format('Number of parameters: ',params / 1000 ** 2))
-                        f.close()
+                # print(toRed('\t{:<30}  {:<8} B'.format('Computational complexity (Macs): ', Macs / 1000 ** 3 )))
+                # print(toRed('\t{:<30}  {:<8} M'.format('Number of parameters: ',params / 1000 ** 2, '\n')))
+                # if self.is_train:
+                #     with open(config.LOG_DIR.offset + '/cost.txt', 'w') as f:
+                #         f.write('{:<30}  {:<8} B\n'.format('Computational complexity (Macs): ', Macs / 1000 ** 3 ))
+                #         f.write('{:<30}  {:<8} M'.format('Number of parameters: ',params / 1000 ** 2))
+                #         f.close()
 
     def get_itr_per_epoch(self, state):
         if state == 'train':
@@ -147,7 +148,7 @@ class Model(baseModel):
             for optimizer in self.optimizers:
                 self.schedulers.append(
                     torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, self.config.T_max,
-                                                               eta_min=self.config.eta_min, last_epoch=-1, verbose=False))
+                                                               eta_min=self.config.eta_min, last_epoch=-1))
         elif self.config.LRS == 'LD':
             for optimizer in self.optimizers:
                 self.schedulers.append(
